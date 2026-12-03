@@ -1,3 +1,4 @@
+A placement preparation dashboard that helps students track subject-wise topics, monitor overall preparation progress, and manage company-specific placement preparation.
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
