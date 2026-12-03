@@ -1,24 +1,52 @@
-import logo from './logo.svg';
-import './App.css';
-
+import "./App.css";
+import Footer from "./MyComponents/Footer";
+import Progress from "./MyComponents/Progress";
+import Header from "./MyComponents/Header";
+import Subject from "./MyComponents/Subject";
+import Company from "./MyComponents/Company";
+import { useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 function App() {
+  const [overallProgress, setOverallProgress] = useState(0);
+  const updateOverallProgress = (value) => {
+    setOverallProgress(value);
+  };
+  // useEffect(()=>{
+  //   localStorage.setItem("overallProgress",JSON.stringify(updateOverallProgress))
+  //   console.log(updateOverallProgress)
+  // },[updateOverallProgress])
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Router>
+        <Routes>
+        <Route path="/"
+           element={
+              <>
+                <Header />
+                <Progress p={overallProgress} />
+                <Subject updateOverallProgress={updateOverallProgress} />
+                <Company />
+                <Footer />
+              </>
+            } />
+            <Route path="/company"
+           element={
+             <>
+             <Header />
+                <Company />
+              </>
+            } />
+            <Route path="/subject"
+           element={
+             <>
+             <Header />
+              <Subject updateOverallProgress={updateOverallProgress} />
+                
+              </>
+            } />
+            </Routes>
+      </Router>
+    </>
   );
 }
 

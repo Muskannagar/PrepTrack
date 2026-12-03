@@ -1,0 +1,9 @@
+#comp{
+    color: rgb(100, 33, 194);
+}
+#company{
+    border: 2px solid rgb(186, 164, 208);
+    padding: 24px;
+    margin-block: 10px;
+    border-radius:16px;
+}
