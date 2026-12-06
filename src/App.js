@@ -4,13 +4,21 @@ import Progress from "./MyComponents/Progress";
 import Header from "./MyComponents/Header";
 import Subject from "./MyComponents/Subject";
 import Company from "./MyComponents/Company";
-import { useState } from "react";
+import Login from "./MyComponents/Login";
+import { useState , useEffect} from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 function App() {
   const [overallProgress, setOverallProgress] = useState(0);
   const updateOverallProgress = (value) => {
     setOverallProgress(value);
   };
+  useEffect(()=>{
+    fetch("http://localhost:5000/api/health")
+      .then((res) => res.json())
+      .then((data) => console.log(data))
+      .catch((error) => console.log(error));
+  }, []
+  );
   // useEffect(()=>{
   //   localStorage.setItem("overallProgress",JSON.stringify(updateOverallProgress))
   //   console.log(updateOverallProgress)
@@ -19,10 +27,17 @@ function App() {
     <>
       <Router>
         <Routes>
-        <Route path="/"
+          <Route path="/"
            element={
               <>
-                <Header />
+                <Login/>
+                <Footer />
+              </>
+            } />
+        <Route path="/loggedin"
+           element={
+              <>
+                <Header /> 
                 <Progress p={overallProgress} />
                 <Subject updateOverallProgress={updateOverallProgress} />
                 <Company />

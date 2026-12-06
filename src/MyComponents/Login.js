@@ -1,0 +1,79 @@
+// import React, { Component} from 'react'
+import { useState } from "react";
+import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
+import { useNavigate } from "react-router-dom";
+import './login.css';
+function Login() {
+  const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const handelLogin = async(e) => {
+    e.preventDefault();
+     if (!username.trim() || !password.trim()) {
+    alert("Enter Username and Password");
+    return;
+  }
+  const user = { username, password };
+
+  try {
+    const response = await fetch("http://localhost:5000/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(user),
+    });
+    const data = await response.json();
+    console.log("Backend response:", data);
+    console.log(user);
+    alert(`Welcome ${username} to PrepTrack`);
+    navigate("/loggedin");
+
+  } catch (error) {
+    console.log("Error:", error);
+    alert("Unable to connect to backend");
+  }
+  
+//   console.log(user)
+  };
+  return (
+    <div className="login-page">
+      <div className="login-container">
+        <h2 className="login-title">Welcome to PrepTrack</h2>
+        <p className="login-subtitle">
+          Your journey towards placement success starts here.
+        </p>
+
+        <Form onSubmit={handelLogin}>
+          <Form.Text className="text-muted">Login into PrepTrack</Form.Text>
+          <Form.Group className="mb-3" controlId="formBasicEmail">
+            <Form.Label>User Name</Form.Label>
+            <Form.Control
+              type="text"
+              placeholder="Enter username"
+              onChange={(e) => setUsername(e.target.value)}
+            />
+          </Form.Group>
+
+          <Form.Group className="mb-3" controlId="formBasicPassword">
+            <Form.Label>Password</Form.Label>
+            <Form.Control
+              type="password"
+              placeholder="Password"
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </Form.Group>
+          <Form.Group className="mb-3" controlId="formBasicCheckbox">
+            <Form.Check type="checkbox" label="Check me out" />
+          </Form.Group>
+          <Button variant="primary" type="submit">
+            Login
+          </Button>
+        </Form>
+      </div>
+    </div>
+  );
+}
+
+export default Login;

@@ -1,0 +1,97 @@
+
+.login-page {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: inherit;
+}
+
+/* Login Card */
+.login-container {
+  width: 100%;
+  max-width: 450px;
+  background: #ffffff;
+  border: 2px solid #c5a3df;
+  border-radius: 20px;
+  padding: 40px;
+}
+
+/* Heading */
+.login-title {
+  color: #7024c9;
+  font-size: 30px;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  color: #333333;
+  text-align: center;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* Form labels */
+.login-container .form-label {
+  color: #222222;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Input fields */
+.login-container .form-control {
+  padding: 12px 14px;
+  border: 1.5px solid #c5a3df;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-size: 15px;
+}
+
+.login-container .form-control:focus {
+  border-color: #7024c9;
+  box-shadow: 0 0 0 3px rgba(112, 36, 201, 0.12);
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background-color: #7024c9;
+  border: 2px solid #7024c9;
+  border-radius: 10px;
+  color: white;
+  font-size: 17px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.login-btn:hover {
+  background-color: #5b1ca5;
+  border-color: #5b1ca5;
+}
+
+/* Checkbox */
+.login-container .form-check-input:checked {
+  background-color: #7024c9;
+  border-color: #7024c9;
+}
+
+.login-container .form-check-label {
+  color: #333333;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 28px 22px;
+  }
+
+  .login-title {
+    font-size: 25px;
+  }
+}
