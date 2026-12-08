@@ -1,32 +1,78 @@
-const express= require("express");
-const router= express.Router()
-const User=require("../models/user");
+const express = require("express");
+const router = express.Router();
+const User = require("../models/user");
 console.log("Imported User Model:", User);
+const bcrypt = require("bcrypt");
 router.post("/login", async (req, res) => {
-      try {
-        const {username, password}=req.body;
-        const existingUser= await User.findOne({username,password});
-        console.log("Database query result:", existingUser);
-        if(existingUser){
-          return res.status(400).json({
-            message: "this username already loggedin"
-          });
-        }
-        const newUser = new User({
-          username,
-          password
-        });
-        await newUser.save();
-        res.status(201).json({
-          message:"Login Successfull"
-        });  
-      } catch (error) {
-        res.status(500).json({
-          message:error.message
-        });
-      }
-  // console.log(req.body);
-  // res.json({ message: "Route working" });
+  try {
+    const { username, password } = req.body;
+
+    const existingUser = await User.findOne({ username });
+
+    console.log("Database query result:", existingUser);
+
+    if (!existingUser) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    const isPasswordCorrect = await bcrypt.compare(
+      password,
+      existingUser.password,
+    );
+
+    if (!isPasswordCorrect) {
+      return res.status(401).json({
+        message: "Invalid password",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Login successful",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
+});
+router.post("/signin", async (req, res) => {
+  try {
+    const { username, password } = req.body;
+
+    // Check if username already exists
+    const existingUser = await User.findOne({ username });
+    if (!username || !password) {
+      return res.status(400).json({
+        message: "Username and password are required",
+      });
+    }
+    if (existingUser) {
+      return res.status(400).json({
+        message: "Username already exists",
+      });
+    }
+
+    // Hash password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Create new user
+    const newUser = new User({
+      username,
+      password: hashedPassword,
+    });
+
+    await newUser.save();
+
+    return res.status(201).json({
+      message: "Registration successful",
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: error.message,
+    });
+  }
 });
 
 module.exports = router;

@@ -5,6 +5,7 @@ import Header from "./MyComponents/Header";
 import Subject from "./MyComponents/Subject";
 import Company from "./MyComponents/Company";
 import Login from "./MyComponents/Login";
+import Signin from "./MyComponents/Signin";
 import { useState , useEffect} from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 function App() {
@@ -30,6 +31,15 @@ function App() {
           <Route path="/"
            element={
               <>
+                <Signin/>
+                {/* <Login/> */}
+                <Footer />
+              </>
+            } />
+          <Route path="/login"
+           element={
+              <>
+                {/* <Signin/> */}
                 <Login/>
                 <Footer />
               </>

@@ -27,8 +27,13 @@ function Login() {
     const data = await response.json();
     console.log("Backend response:", data);
     console.log(user);
-    alert(`Welcome ${username} to PrepTrack`);
-    navigate("/loggedin");
+    if(response.ok){
+      alert(`Welcome ${username} to PrepTrack`);
+      navigate("/loggedin");
+    }
+    else{
+      alert(data.message);
+    }
 
   } catch (error) {
     console.log("Error:", error);
