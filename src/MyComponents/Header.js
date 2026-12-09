@@ -4,7 +4,7 @@ import Nav from 'react-bootstrap/Nav';
 import NavDropdown from 'react-bootstrap/NavDropdown';
 import { Link } from "react-router-dom";
 import './header.css'
-function Header() {
+function Header({username}) {
   return (
     <Navbar className="bg-body-tertiary">
       <Container>
@@ -34,7 +34,7 @@ function Header() {
           
         <Navbar.Collapse className="justify-content-end">
           <Navbar.Text className='muskan'>
-            Signed in as: <a href="#login" >Muskan</a>
+            Signed in as: <a href="#login" >{username}</a>
           </Navbar.Text>
         </Navbar.Collapse>
       </Container>

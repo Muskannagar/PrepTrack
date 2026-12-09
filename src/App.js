@@ -10,6 +10,7 @@ import { useState , useEffect} from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 function App() {
   const [overallProgress, setOverallProgress] = useState(0);
+  const [username, setUsername]=useState("");
   const updateOverallProgress = (value) => {
     setOverallProgress(value);
   };
@@ -20,6 +21,7 @@ function App() {
       .catch((error) => console.log(error));
   }, []
   );
+  
   // useEffect(()=>{
   //   localStorage.setItem("overallProgress",JSON.stringify(updateOverallProgress))
   //   console.log(updateOverallProgress)
@@ -40,14 +42,14 @@ function App() {
            element={
               <>
                 {/* <Signin/> */}
-                <Login/>
+                <Login updateUsername={setUsername}/>
                 <Footer />
               </>
             } />
         <Route path="/loggedin"
            element={
               <>
-                <Header /> 
+                <Header username={username} /> 
                 <Progress p={overallProgress} />
                 <Subject updateOverallProgress={updateOverallProgress} />
                 <Company />

@@ -32,15 +32,19 @@ function Signin() {
       const data = await response.json();
       console.log("Backend response:", data);
       console.log(user);
-      alert(`Welcome ${username} to PrepTrack`);
-      navigate("/login");
+      if (response.ok) {
+        alert(`Welcome ${username} to PrepTrack`);
+        navigate("/login");
+      } else {
+        alert(data.message);
+      }
     } catch (error) {
       console.log("Error:", error);
       alert("Unable to connect to backend");
     }
 
     //   console.log(user)
-    };
+  };
   return (
     <div className="signin-page">
       <div className="signin-container">

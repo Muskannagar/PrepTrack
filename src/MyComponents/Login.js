@@ -4,7 +4,7 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { useNavigate } from "react-router-dom";
 import './login.css';
-function Login() {
+function Login({updateUsername}) {
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -29,6 +29,7 @@ function Login() {
     console.log(user);
     if(response.ok){
       alert(`Welcome ${username} to PrepTrack`);
+      updateUsername(username);
       navigate("/loggedin");
     }
     else{
