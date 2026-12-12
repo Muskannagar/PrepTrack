@@ -3,6 +3,7 @@ const cors= require("cors");
 const app= express();
 const dotenv = require("dotenv");
 dotenv.config();
+console.log("JWT Secret loaded:", !!process.env.JWT_SECRET);
 const connectDB = require("./config/db");
 const corsOptions={
     origin: "http://localhost:3000",

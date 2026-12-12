@@ -3,6 +3,7 @@ const router = express.Router();
 const User = require("../models/User");
 console.log("Imported User Model:", User);
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 router.post("/login", async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -27,10 +28,20 @@ router.post("/login", async (req, res) => {
         message: "Invalid password",
       });
     }
+    const token = jwt.sign(
+    { userId: existingUser._id },
+    process.env.JWT_SECRET,
+    { expiresIn: "7d" }
+);
 
-    return res.status(200).json({
-      message: "Login successful",
-    });
+return res.status(200).json({
+    message: "Login successful",
+    token,
+    username: existingUser.username
+});
+    // return res.status(200).json({
+    //   message: "Login successful",
+    // });
   } catch (error) {
     return res.status(500).json({
       message: error.message,
