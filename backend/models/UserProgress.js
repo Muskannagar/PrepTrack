@@ -1,12 +1,12 @@
 const mongoose= require("mongoose");
-const userProgressSchema= new mongoose({
+const userProgressSchema= new mongoose.Schema({
     userId:{
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
         required:true,
         unique:true
     },
-    checedTopics:{
+    checkedTopics:{
         type:mongoose.Schema.Types.Mixed,
         default:{}
     },
@@ -19,4 +19,4 @@ const userProgressSchema= new mongoose({
         }
     }
 },{timestamps:true});
-model.exports=mongoose.model("UserProgress",userProgressSchema);
+module.exports=mongoose.model("UserProgress",userProgressSchema);

@@ -5,6 +5,7 @@ const dotenv = require("dotenv");
 dotenv.config();
 console.log("JWT Secret loaded:", !!process.env.JWT_SECRET);
 const connectDB = require("./config/db");
+
 const corsOptions={
     origin: "http://localhost:3000",
     methods:"GET, POST, PUT, DELETE, PATCH, HEAD ",
@@ -19,6 +20,8 @@ app.get("/api/health",(req,res)=>{
         message:"Backend of Prep Tracker is working.........!"
     });
 });
+const progressRoutes= require("./routes/progressRoutes");
+app.use("/api/progress", progressRoutes);
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {

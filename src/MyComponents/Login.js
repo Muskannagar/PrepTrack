@@ -17,10 +17,12 @@ function Login({updateUsername}) {
   const user = { username, password };
 
   try {
+    const token=localStorage.getItem("token");
     const response = await fetch("http://localhost:5000/api/auth/login", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "Authorization":`Bearer ${token}`
       },
       body: JSON.stringify(user),
     });
@@ -28,6 +30,7 @@ function Login({updateUsername}) {
     console.log("Backend response:", data);
     console.log(user);
     if(response.ok){
+      localStorage.setItem("token",data.token);
       alert(`Welcome ${username} to PrepTrack`);
       updateUsername(username);
       navigate("/loggedin");
