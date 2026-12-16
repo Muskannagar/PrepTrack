@@ -4,16 +4,29 @@ const UserProgress = require("../models/UserProgress");
 const router = express.Router();
 router.get("/",authMiddleware, async (req, res) => {
   try {
-    const existingProgress = await UserProgress.findOne({ userId:req.userId });
+    let existingProgress = await UserProgress.findOne({ userId:req.userId });
     if (!existingProgress) {
-      return res.status(404).json({
-        message: "Progress not found",
-      });
+        existingProgress= await UserProgress.create({
+          userId:req.userId,
+          checkedTopics:{},
+          companies:{
+            tcsStatus:"",
+            googleStatus:"",
+            amazonStatus:""
+          }
+        })
+      // return res.status(404).json({
+      //   message: "Progress not found",
+      // });
+    }
+    if(!existingProgress.checkedTopics){
+      existingProgress.checkedTopics={};
+      await existingProgress.save();
     }
     return res.status(200).json({
         message:"Progress fetched successfully",
         progress:existingProgress,
-        userId:existingProgress.userId
+        // userId:existingProgress.userId
     });
     
   } catch (error) {
@@ -25,13 +38,17 @@ router.get("/",authMiddleware, async (req, res) => {
 router.put("/",authMiddleware, async (req,res)=>{
   try {
     const {checkedTopics, companies}= req.body;
+    const updateData={};
+    if(checkedTopics!==undefined){
+      updateData.checkedTopics=checkedTopics;
+    }
+    if(companies!==undefined){
+      updateData.companies=companies;
+    }
     const existingProgress=await UserProgress.findOneAndUpdate(
       {userId:req.userId},
       {
-        $set:{
-          checkedTopics:checkedTopics,
-          companies:companies
-        }
+        $set:updateData
       },
       {
         new:true,
@@ -40,7 +57,7 @@ router.put("/",authMiddleware, async (req,res)=>{
     );
     return res.status(200).json({
       message:"Progress saved successfully",
-
+      progress: existingProgress
     });
     
   } catch (error) {

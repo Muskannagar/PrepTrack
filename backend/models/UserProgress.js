@@ -18,5 +18,8 @@ const userProgressSchema= new mongoose.Schema({
             amazonStatus:""
         }
     }
-},{timestamps:true});
+},{
+    timestamps:true,
+    minimize:false
+});
 module.exports=mongoose.model("UserProgress",userProgressSchema);
