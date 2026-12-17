@@ -3,28 +3,86 @@ import Form from "react-bootstrap/Form";
 import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
-import './company.css'
+import "./company.css";
 export default function Company() {
-    const [tcsStatus, setTcsStatus]=useState(localStorage.getItem("tcsStatus")||"");
-    const [googleStatus, setGoogleStatus]=useState(localStorage.getItem("googleStatus")||"");
-    const [amazonStatus, setAmazonStatus]=useState(localStorage.getItem("amazonStatus")||"");
-    useEffect(()=>{
-      localStorage.setItem("tcsStatus",tcsStatus)
-    },[tcsStatus])
-    useEffect(()=>{
-      localStorage.setItem("googleStatus",googleStatus)
-    },[googleStatus])
-    useEffect(()=>{
-      localStorage.setItem("amazonStatus",amazonStatus)
-    },[amazonStatus])
+  const [tcsStatus, setTcsStatus] = useState("");
+  const [googleStatus, setGoogleStatus] = useState("");
+  const [amazonStatus, setAmazonStatus] = useState("");
+  useEffect(() => {
+    const fetchProgress = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const res = await fetch("http://localhost:5000/api/progress", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          cache: "no-store",
+        });
+        const data = await res.json();
+        if (res.ok) {
+          const companyObject = data.progress?.companies;
+          setTcsStatus(companyObject?.tcsStatus || "");
+          setGoogleStatus(companyObject?.googleStatus || "");
+          setAmazonStatus(companyObject?.amazonStatus || "");
+        }
+      } catch (error) {
+        console.log("Error in fetching progress :", error);
+      }
+    };
+    fetchProgress();
+  }, []);
+  const handleCompanyChange = async (company, value) => {
+    const updatedCompanies = {
+      tcsStatus: tcsStatus,
+      googleStatus: googleStatus,
+      amazonStatus: amazonStatus,
+      [company]: value,
+    };
+    setAmazonStatus(updatedCompanies.amazonStatus);
+    setGoogleStatus(updatedCompanies.googleStatus);
+    setTcsStatus(updatedCompanies.tcsStatus);
+    const token=localStorage.getItem("token");
+    try {
+      const response= await fetch("http://localhost:5000/api/progress",{
+      method:"PUT",
+      cache:"no-store",
+      headers:{
+        Authorization:`Bearer ${token}`,
+        "Content-Type":"application/json"
+      },
+      body: JSON.stringify({
+        companies:updatedCompanies
+      })
+    });
+    const data= await response.json();
+    console.log("save status :",response.status)
+    if (response.ok) {
+    console.log("Companies saved successfully", data);
+} else {
+    console.log("Failed to save:", data);
+}
+    } catch (error) {
+      console.log("Error to save companies status :",error);
+    }
+    
+  };
   return (
-    <div id='company' className="container mx-10">
-        <h4 id="comp" className="text-center ">Company Tracker</h4>
+    <div id="company" className="container mx-10">
+      <h4 id="comp" className="text-center ">
+        Company Tracker
+      </h4>
       <Container>
         <Row md={3}>
           <Col>
             <h5 className="text-center">TCS</h5>
-            <Form.Select aria-label="Default select example" label="Select a status" value={tcsStatus} onChange={(e)=>setTcsStatus(e.target.value)}>
+            <Form.Select
+              aria-label="Default select example"
+              label="Select a status"
+              value={tcsStatus}
+              onChange={(e) => handleCompanyChange("tcsStatus",e.target.value)}
+            >
               <option label="Select a status"></option>
               <option value="1">Preparing</option>
               <option value="2">Applied</option>
@@ -33,8 +91,12 @@ export default function Company() {
           </Col>
           <Col xs={6}>
             <h5 className="text-center">Google</h5>
-            <Form.Select aria-label="Default select example" value={googleStatus} onChange={(e)=>setGoogleStatus(e.target.value)}>
-              <option>Select a status</option>
+            <Form.Select
+              aria-label="Default select example"
+              value={googleStatus}
+              onChange={(e) => handleCompanyChange("googleStatus",e.target.value)}
+            >
+              <option label="Select a status"></option>
               <option value="1">Preparing</option>
               <option value="2">Applied</option>
               <option value="3">Not Started</option>
@@ -42,8 +104,12 @@ export default function Company() {
           </Col>
           <Col>
             <h5 className="text-center">Amazon</h5>
-            <Form.Select aria-label="Default select example" value={amazonStatus} onChange={(e)=>setAmazonStatus(e.target.value)}>
-              <option>Select a status</option>
+            <Form.Select
+              aria-label="Default select example"
+              value={amazonStatus}
+              onChange={(e) => handleCompanyChange("amazonStatus",e.target.value)}
+            >
+              <option label="Select a status"></option>
               <option value="1">Preparing</option>
               <option value="2">Applied</option>
               <option value="3">Not Started</option>

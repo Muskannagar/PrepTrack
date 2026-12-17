@@ -39,84 +39,44 @@ export default function Subject({ updateOverallProgress }) {
 
   fetchProgress();
 }, []);
-  // useEffect(()=>{
-  //   const fetchProgress=async()=>{
-  //     try {
-  //       const token=localStorage.getItem("token");
-  //       console.log("Token from localStorage:", token);
-  //       console.log("Token exists:", !!token);
-  //       const response=await fetch("http://localhost:5000/api/progress",{
-  //         methon:"GET",
-  //         header:{
-  //           "Content-Type": "application/json",
-  //           "Authorization":`Bearer ${token}`,
-  //         },
-  //       })
-  //       const data=await response.json();
-  //       if(response.ok){
-  //         setChecked(data.progress.checkedTopics);
-  //       }
-  //       else if(response.status===404){
-  //         setChecked({});
-  //       }
-  //       else{
-  //         console.log(data.message);
-  //       }
-  //     } catch (error) {
-  //       console.log("Progress not fetched successfully:",error);
-  //     }
+  
+  const handleCheckBoxChange = async (e) => {
+    const topic = e.target.name;
+    const isChecked = e.target.checked;
 
-  //   };
-  //   fetchProgress();
-  // },[]); 
-  // const clickCheckBox1 = (e) => {
-  //   const topic = e.target.name;
-  //   setChecked((prev) => ({
-  //     ...prev,
-  //     [topic]: e.target.checked,
-  //   }));
-  //   if (e.target.checked) {
-  //     setProg1((prog1) => prog1 + 25);
-  //   } else {
-  //     setProg1((prog1) => prog1 - 25);
-  //   }
-  // };
+    const updatedChecked = {
+        ...checked,
+        [topic]: isChecked,
+    };
 
-  // const [prog1, setProg1] = useState(+localStorage.getItem("prog1") || 0);
-  // const clickCheckBox2 = (e) => {
-  //   const topic = e.target.name;
-  //   setChecked((prev) => ({
-  //     ...prev,
-  //     [topic]: e.target.checked,
-  //   }));
-  //   if (e.target.checked) {
-  //     setProg2((prog2) => prog2 + 25);
-  //   } else {
-  //     setProg2((prog2) => prog2 - 25);
-  //   }
-  // };
-  // const [prog2, setProg2] = useState(+localStorage.getItem("prog2") || 0);
-  // const clickCheckBox3 = (e) => {
-  //   const topic = e.target.name;
-  //   setChecked((prev) => ({
-  //     ...prev,
-  //     [topic]: e.target.checked,
-  //   }));
-  //   if (e.target.checked) {
-  //     setProg3((prog3) => prog3 + 25);
-  //   } else {
-  //     setProg3((prog3) => prog3 - 25);
-  //   }
-  // };
-  // const [prog3, setProg3] = useState(+localStorage.getItem("prog3") || 0);
-  const handleCheckBoxChange=(e)=>{
-    const topic= e.target.name;
-    const isChecked=e.target.checked;
-    setChecked((prev)=>({
-      ...prev,
-      [topic]:isChecked,
-    }));
-  };
+    setChecked(updatedChecked);
+
+    const token = localStorage.getItem("token");
+
+    try {
+        const response = await fetch("http://localhost:5000/api/progress", {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({
+                checkedTopics: updatedChecked,
+            }),
+        });
+
+        const data = await response.json();
+
+        console.log("SAVE STATUS:", response.status);
+        console.log("SAVE RESPONSE:", data);
+
+        if (!response.ok) {
+            console.log("Progress not saved:", data.message);
+        }
+    } catch (error) {
+        console.log("SAVE ERROR:", error);
+    }
+};
   const prog1=["array","LinkedList","Queue","Trees"].filter((topic)=>checked?.[topic]).length*25;
   const prog2=["pm","cs","mm","dl"].filter((topic)=>checked?.[topic]).length*25;
   const prog3=["osi","tcp","http","udp"].filter((topic)=>checked?.[topic]).length*25;
@@ -124,26 +84,7 @@ export default function Subject({ updateOverallProgress }) {
   useEffect(() => {
     updateOverallProgress(overall.toFixed(1));
   }, [overall, updateOverallProgress]);
-  // useEffect(() => {
-  //   localStorage.setItem("prog1", prog1);
-  //   console.log(prog1);
-  // }, [prog1]);
-  // useEffect(() => {
-  //   localStorage.setItem("prog2", prog2);
-  //   console.log(prog2);
-  // }, [prog2]);
-  // useEffect(() => {
-  //   localStorage.setItem("prog3", prog3);
-  //   console.log(prog3);
-  // }, [prog3]);
-  // useEffect(() => {
-  //   localStorage.setItem("checked", JSON.stringify(checked));
-  //   console.log(checked);
-  // }, [checked]);
-  // useEffect (()=>{
-  //   alert("your react app will launch now in 3 2 1...0")
-  // },[])
-  // console.log(overall)
+  
   return (
     <>
       <div id="subject" className="container">

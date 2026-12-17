@@ -45,6 +45,11 @@ router.put("/",authMiddleware, async (req,res)=>{
     if(companies!==undefined){
       updateData.companies=companies;
     }
+    if(Object.keys(updateData).length===0){
+      return res.status(400).json({
+        message:"No Progress data provided"
+      });
+    }
     const existingProgress=await UserProgress.findOneAndUpdate(
       {userId:req.userId},
       {
@@ -52,7 +57,8 @@ router.put("/",authMiddleware, async (req,res)=>{
       },
       {
         new:true,
-        upsert:true
+        upsert:true,
+        setDefaultsOnInsert:true
       }
     );
     return res.status(200).json({
