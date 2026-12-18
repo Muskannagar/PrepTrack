@@ -1,71 +1,159 @@
-A placement preparation dashboard that helps students track subject-wise topics, monitor overall preparation progress, and manage company-specific placement preparation.
-# Getting Started with Create React App
+# PrepTrack – Your Placement Preparation Tracker
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+PrepTrack is a web-based placement preparation tracker that helps students organize their technical preparation, monitor learning progress, and track company-specific placement goals in one place.
 
-## Available Scripts
+The goal is to make placement preparation more structured, consistent, and easier to manage.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **User Authentication:** Register and log in securely using username and password.
+- **JWT Authentication:** Protect user-specific progress data using JSON Web Tokens.
+- **Subject-wise Progress Tracking:** Track completed topics across:
+  - Data Structures and Algorithms
+  - Operating Systems
+  - Computer Networks
+- **Company Tracker:** Maintain preparation statuses for companies such as TCS, Google, and Amazon.
+- **Progress Persistence:** Save and retrieve individual user progress using MongoDB.
+- **Responsive Interface:** Built using React and React Bootstrap.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Category | Technologies |
+|---|---|
+| Frontend | React.js, React Bootstrap, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| API Communication | Fetch API |
+| Version Control | Git, GitHub |
 
-### `npm test`
+## Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```text
+PrepTrack/
+│
+├── backend/
+│   ├── config/
+│   │   └── db.js
+│   ├── middleware/
+│   │   └── authMiddleware.js
+│   ├── models/
+│   │   ├── User.js
+│   │   └── UserProgress.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── progressRoutes.js
+│   ├── .env
+│   └── server.js
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   └── App.js
+│
+├── package.json
+└── README.md
+```
 
-### `npm run build`
+## Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Clone the Repository
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/Muskannagar/PrepTrack.git
+cd PrepTrack
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 2. Install Frontend Dependencies
 
-### `npm run eject`
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 3. Install Backend Dependencies
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+cd backend
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 4. Configure Environment Variables
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Create a `.env` file inside the `backend` directory:
 
-## Learn More
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/prep_tracker
+JWT_SECRET=your_secret_key
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Replace the MongoDB URI and JWT secret with your own configuration.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 5. Start the Backend
 
-### Code Splitting
+From the `backend` directory:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npx nodemon server.js
+```
 
-### Analyzing the Bundle Size
+The backend runs at:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+`http://localhost:5000`
 
-### Making a Progressive Web App
+### 6. Start the Frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Open another terminal in the project root:
 
-### Advanced Configuration
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The frontend runs at:
 
-### Deployment
+`http://localhost:3000`
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## API Endpoints
 
-### `npm run build` fails to minify
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/signin` | Register a new user |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/progress` | Fetch authenticated user's progress |
+| PUT | `/api/progress` | Save or update user progress |
+| GET | `/api/health` | Check backend status |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Progress endpoints require JWT authentication through the Authorization header.
+
+## How It Works
+
+1. A user registers or logs in.
+2. The backend verifies credentials and generates a JWT.
+3. The frontend uses the token for authenticated API requests.
+4. Users update their subject topics and company preparation statuses.
+5. The backend stores the progress in MongoDB, associated with the authenticated user's ID.
+6. When users return, their saved progress is fetched from the database.
+
+## Learning Objectives
+
+This project is also a hands-on learning experience in:
+
+- Building REST APIs using Express.js.
+- Connecting React applications with a Node.js backend.
+- Implementing JWT-based authentication.
+- Hashing passwords using bcrypt.
+- Designing MongoDB schemas with Mongoose.
+- Managing user-specific data and persistent application state.
+- Handling GET and PUT requests between frontend and backend.
+
+## Future Improvements
+
+- Add more companies and customizable preparation statuses.
+- Introduce placement preparation schedules and daily goals.
+- Add interview question and coding practice tracking.
+- Improve analytics with detailed progress visualizations.
+- Deploy the application for public access.
+
+---
+
+**PrepTrack – Prepare consistently. Track your progress. Get placement-ready.**
