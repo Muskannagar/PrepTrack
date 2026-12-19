@@ -15,7 +15,7 @@ export default function Subject({ updateOverallProgress }) {
     console.log("TOKEN EXISTS:", !!token);
 
     try {
-      const response = await fetch("http://localhost:5000/api/progress", {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/progress`, {
         method: "GET",
         cache: "no-store",
         headers: {
@@ -25,7 +25,11 @@ export default function Subject({ updateOverallProgress }) {
       });
 
       const data = await response.json();
-
+      alert(
+  `Token exists: ${!!token}\n` +
+  `Status: ${response.status}\n` +
+  `Response: ${JSON.stringify(data)}`
+);
       console.log("STATUS:", response.status);
       console.log("RESPONSE:", data);
 
@@ -33,8 +37,9 @@ export default function Subject({ updateOverallProgress }) {
         setChecked(data.progress?.checkedTopics || {});
       }
     } catch (error) {
-      console.log("FETCH ERROR:", error);
-    }
+  alert("Progress fetch error: " + error.message);
+  console.log("FETCH ERROR:", error);
+}
   };
 
   fetchProgress();
@@ -54,7 +59,7 @@ export default function Subject({ updateOverallProgress }) {
     const token = localStorage.getItem("token");
 
     try {
-        const response = await fetch("http://localhost:5000/api/progress", {
+        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/progress`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
