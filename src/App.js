@@ -10,12 +10,12 @@ import { useState , useEffect} from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 function App() {
   const [overallProgress, setOverallProgress] = useState(0);
-  const [username, setUsername]=useState("");
+  const [username, setUsername]=useState(localStorage.getItem("username") || "");
   const updateOverallProgress = (value) => {
     setOverallProgress(value);
   };
   useEffect(()=>{
-    fetch("http://localhost:5000/api/health")
+    fetch(`${process.env.REACT_APP_API_URL}/api/health`)
       .then((res) => res.json())
       .then((data) => console.log(data))
       .catch((error) => console.log(error));

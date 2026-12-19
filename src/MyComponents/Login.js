@@ -30,10 +30,12 @@ function Login({updateUsername}) {
     console.log("Backend response:", data);
     console.log(user);
     if(response.ok){
-      localStorage.setItem("token",data.token);
-      alert(`Welcome ${username} to PrepTrack`);
-      updateUsername(username);
-      navigate("/loggedin");
+      localStorage.setItem("token", data.token);
+  localStorage.setItem("username", username);
+
+  alert(`Welcome ${username} to PrepTrack`);
+  updateUsername(username);
+  navigate("/loggedin");
     }
     else{
       alert(data.message);
