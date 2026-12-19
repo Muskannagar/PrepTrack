@@ -7,7 +7,10 @@ console.log("JWT Secret loaded:", !!process.env.JWT_SECRET);
 const connectDB = require("./config/db");
 
 const corsOptions={
-    origin: "http://localhost:3000",
+    origin: [
+  "http://localhost:3000",
+  "https://prep-track-coral.vercel.app"
+],
     methods:"GET, POST, PUT, DELETE, PATCH, HEAD ",
     credentials :true,
 }
