@@ -12,7 +12,7 @@ export default function Company() {
     const fetchProgress = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5000/api/progress", {
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/progress`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -45,7 +45,7 @@ export default function Company() {
     setTcsStatus(updatedCompanies.tcsStatus);
     const token=localStorage.getItem("token");
     try {
-      const response= await fetch("http://localhost:5000/api/progress",{
+      const response= await fetch(`${process.env.REACT_APP_API_URL}/api/progress`,{
       method:"PUT",
       cache:"no-store",
       headers:{
