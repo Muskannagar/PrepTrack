@@ -8,50 +8,52 @@ import "./subject.css";
 export default function Subject({ updateOverallProgress }) {
   const [checked, setChecked] = useState({});
   useEffect(() => {
-  const fetchProgress = async () => {
-    const token = localStorage.getItem("token");
+    const fetchProgress = async () => {
+      const token = localStorage.getItem("token");
 
-    
-    console.log("TOKEN EXISTS:", !!token);
+      console.log("TOKEN EXISTS:", !!token);
 
-    try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/progress`, {
-        method: "GET",
-        cache: "no-store",
-        headers: {
-          "Authorization": `Bearer ${token}`,
-          "Content-Type": "application/json"
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_URL}/api/progress`,
+          {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+          },
+        );
+
+        const data = await response.json();
+        //       alert(
+        //   `Token exists: ${!!token}\n` +
+        //   `Status: ${response.status}\n` +
+        //   `Response: ${JSON.stringify(data)}`
+        // );
+        console.log("STATUS:", response.status);
+        console.log("RESPONSE:", data);
+
+        if (response.ok) {
+          setChecked(data.progress?.checkedTopics || {});
         }
-      });
-
-      const data = await response.json();
-      alert(
-  `Token exists: ${!!token}\n` +
-  `Status: ${response.status}\n` +
-  `Response: ${JSON.stringify(data)}`
-);
-      console.log("STATUS:", response.status);
-      console.log("RESPONSE:", data);
-
-      if (response.ok) {
-        setChecked(data.progress?.checkedTopics || {});
+      } catch (error) {
+        alert("Progress fetch error: " + error.message);
+        console.log("FETCH ERROR:", error);
       }
-    } catch (error) {
-  alert("Progress fetch error: " + error.message);
-  console.log("FETCH ERROR:", error);
-}
-  };
+    };
 
-  fetchProgress();
-}, []);
-  
+    fetchProgress();
+  }, []);
+
   const handleCheckBoxChange = async (e) => {
     const topic = e.target.name;
     const isChecked = e.target.checked;
 
     const updatedChecked = {
-        ...checked,
-        [topic]: isChecked,
+      ...checked,
+      [topic]: isChecked,
     };
 
     setChecked(updatedChecked);
@@ -59,37 +61,46 @@ export default function Subject({ updateOverallProgress }) {
     const token = localStorage.getItem("token");
 
     try {
-        const response = await fetch(`${process.env.REACT_APP_API_URL}/api/progress`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
-            },
-            body: JSON.stringify({
-                checkedTopics: updatedChecked,
-            }),
-        });
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/progress`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            checkedTopics: updatedChecked,
+          }),
+        },
+      );
 
-        const data = await response.json();
+      const data = await response.json();
 
-        console.log("SAVE STATUS:", response.status);
-        console.log("SAVE RESPONSE:", data);
+      console.log("SAVE STATUS:", response.status);
+      console.log("SAVE RESPONSE:", data);
 
-        if (!response.ok) {
-            console.log("Progress not saved:", data.message);
-        }
+      if (!response.ok) {
+        console.log("Progress not saved:", data.message);
+      }
     } catch (error) {
-        console.log("SAVE ERROR:", error);
+      console.log("SAVE ERROR:", error);
     }
-};
-  const prog1=["array","LinkedList","Queue","Trees"].filter((topic)=>checked?.[topic]).length*25;
-  const prog2=["pm","cs","mm","dl"].filter((topic)=>checked?.[topic]).length*25;
-  const prog3=["osi","tcp","http","udp"].filter((topic)=>checked?.[topic]).length*25;
+  };
+  const prog1 =
+    ["array", "LinkedList", "Queue", "Trees"].filter(
+      (topic) => checked?.[topic],
+    ).length * 25;
+  const prog2 =
+    ["pm", "cs", "mm", "dl"].filter((topic) => checked?.[topic]).length * 25;
+  const prog3 =
+    ["osi", "tcp", "http", "udp"].filter((topic) => checked?.[topic]).length *
+    25;
   const overall = (prog1 + prog2 + prog3) / 3;
   useEffect(() => {
     updateOverallProgress(overall.toFixed(1));
   }, [overall, updateOverallProgress]);
-  
+
   return (
     <>
       <div id="subject" className="container">
