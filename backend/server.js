@@ -26,7 +26,8 @@ app.get("/api/health",(req,res)=>{
 const progressRoutes= require("./routes/progressRoutes");
 app.use("/api/progress", progressRoutes);
 const PORT = process.env.PORT || 5000;
-
+const problemRoutes=require("./routes/problemRoutes");
+app.use("/api/problems",problemRoutes);
 const startServer = async () => {
     await connectDB();
 
