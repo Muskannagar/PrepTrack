@@ -23,4 +23,17 @@ routes.post("/",authMiddleware, async(req,res)=>{
         });
     }
 });
+routes.get("/",authMiddleware,async (req,res)=>{
+    try {
+        const existingProblem=await Problem.find({userId:req.userId})
+        return res.status(200).json({
+            message:"Problems fetched successfully",
+            Problem:existingProblem
+        })
+    } catch (error) {
+        return res.status(400).json({
+            message:error.message
+        });
+    }
+});
 module.exports=routes;
