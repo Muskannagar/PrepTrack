@@ -6,6 +6,7 @@ import Subject from "./MyComponents/Subject";
 import Company from "./MyComponents/Company";
 import Login from "./MyComponents/Login";
 import Signin from "./MyComponents/Signin";
+import ProblemTracker from "./MyComponents/ProblemTracker";
 import { useState , useEffect} from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 function App() {
@@ -43,6 +44,14 @@ function App() {
               <>
                 {/* <Signin/> */}
                 <Login updateUsername={setUsername}/>
+                <Footer />
+              </>
+            } />
+          <Route path="/problem"
+           element={
+              <>
+                <Header username={username} /> 
+                <ProblemTracker/>
                 <Footer />
               </>
             } />
