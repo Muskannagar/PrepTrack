@@ -1,18 +1,92 @@
-#subj{
-    color: rgb(100, 33, 194);
-    
+
+#subject {
+  background: #ffffff;
+  border: 1px solid #e4d7f2;
+  padding: 30px;
+  margin-block: 20px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(91, 28, 165, 0.07);
 }
-#subject{
-    border: 2px solid rgb(186, 164, 208);
-    padding: 24px;
-    margin-block: 10px;
-    border-radius:16px;
+
+#subj {
+  color: #6421c2;
+  font-size: 27px;
+  font-weight: 700;
+  margin-bottom: 28px;
 }
-.subjbox{
-    border: 2px solid rgb(8, 4, 12);
-    padding: 15px;
-    border-radius:20px;
-    margin-block: 10px;
-    margin-bottom: 5px;
-    
+
+#subject .row {
+  gap: 18px;
+}
+
+.subjbox {
+  background: #fcfaff;
+  border: 1px solid #e5d7f4;
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #4d2878;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.subjbox:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(100, 33, 194, 0.12);
+  border-color: #b994e0;
+}
+
+.subjbox .progress {
+  height: 10px;
+  border-radius: 20px;
+  background: #eadff5;
+  overflow: hidden;
+}
+
+.subjbox .progress-bar {
+  background: linear-gradient(90deg, #8b4bd1, #6421c2);
+  border-radius: 20px;
+}
+
+.subjbox .form-check {
+  padding: 9px 10px 9px 35px;
+  margin: 5px 0;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #51465e;
+  transition: background 0.2s ease;
+}
+
+.subjbox .form-check:hover {
+  background: #f1eafa;
+}
+
+.subjbox .form-check-input {
+  cursor: pointer;
+  border-color: #a985d0;
+}
+
+.subjbox .form-check-input:checked {
+  background-color: #7024c9;
+  border-color: #7024c9;
+}
+
+.subjbox .form-check-label {
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  #subject {
+    padding: 18px;
+  }
+
+  #subj {
+    font-size: 23px;
+  }
+
+  .subjbox {
+    padding: 18px;
+  }
 }

@@ -1,0 +1,265 @@
+
+/* Main Page */
+.problem-tracker-page {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 35px 5%;
+  font-family: inherit;
+  color: #222222;
+}
+
+/* Header */
+.problem-tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.problem-tracker-header h2 {
+  color: #7024c9;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.problem-tracker-header p {
+  color: #555555;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Problem Count */
+.problem-count {
+  background: #ffffff;
+  border: 2px solid #c5a3df;
+  border-radius: 15px;
+  padding: 12px 25px;
+  text-align: center;
+  min-width: 125px;
+}
+
+.problem-count span {
+  display: block;
+  color: #7024c9;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.problem-count small {
+  color: #555555;
+  font-size: 13px;
+}
+
+/* Main Layout */
+.problem-tracker-content {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* Form Card */
+.problem-form-card,
+.problem-list-section {
+  background-color: #ffffff;
+  border: 2px solid #c5a3df;
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.problem-form-card h4,
+.problem-list-heading h4 {
+  color: #7024c9;
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-subtitle {
+  color: #555555;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* Labels */
+.problem-form-card .form-label {
+  color: #222222;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* Inputs */
+.problem-input {
+  padding: 12px 14px;
+  border: 1.5px solid #c5a3df;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-size: 15px;
+  color: #333333;
+}
+
+.problem-input:focus {
+  border-color: #7024c9;
+  box-shadow: 0 0 0 3px rgba(112, 36, 201, 0.12);
+}
+
+/* Add Button */
+.add-problem-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #7024c9 !important;
+  border: 2px solid #7024c9 !important;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.add-problem-btn:hover {
+  background-color: #5b1ca5 !important;
+  border-color: #5b1ca5 !important;
+}
+
+/* Problem List Heading */
+.problem-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.problem-list-heading span {
+  background-color: #f1e7fb;
+  color: #7024c9;
+  border: 1px solid #c5a3df;
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Problem Cards */
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.problem-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  background-color: #ffffff;
+  border: 1.5px solid #e3d3f1;
+  border-radius: 12px;
+  transition: 0.2s ease;
+}
+
+.problem-card:hover {
+  border-color: #7024c9;
+  background-color: #fcfaff;
+}
+
+.problem-card-info h5 {
+  color: #333333;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.problem-card-info p {
+  color: #777777;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Difficulty Badges */
+.difficulty-badge {
+  padding: 6px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.difficulty-easy {
+  background-color: #e1f5e8;
+  color: #218344;
+}
+
+.difficulty-medium {
+  background-color: #fff1d6;
+  color: #a96a00;
+}
+
+.difficulty-hard {
+  background-color: #fde5e5;
+  color: #c62828;
+}
+
+/* Empty State */
+.problem-empty {
+  text-align: center;
+  padding: 50px 15px;
+  background-color: #fcfaff;
+  border: 1.5px dashed #c5a3df;
+  border-radius: 12px;
+}
+
+.problem-empty h5 {
+  color: #7024c9;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.problem-empty p,
+.problem-message {
+  color: #666666;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Error */
+.problem-error {
+  color: #b42318;
+  background-color: #fdeaea;
+  border: 1px solid #f3b7b7;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .problem-tracker-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .problem-tracker-page {
+    padding: 25px 16px;
+  }
+
+  .problem-tracker-header h2 {
+    font-size: 24px;
+  }
+
+  .problem-tracker-header {
+    gap: 12px;
+  }
+
+  .problem-form-card,
+  .problem-list-section {
+    padding: 20px;
+  }
+
+  .problem-card {
+    padding: 13px;
+  }
+}

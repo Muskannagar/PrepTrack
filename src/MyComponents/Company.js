@@ -74,8 +74,8 @@ export default function Company() {
         Company Tracker
       </h4>
       <Container>
-        <Row md={3}>
-          <Col>
+        <Row className="company-grid">
+          <Col className="company-card">
             <h5 className="text-center">TCS</h5>
             <Form.Select
               aria-label="Default select example"
@@ -89,7 +89,7 @@ export default function Company() {
               <option value="3">Not Started</option>
             </Form.Select>
           </Col>
-          <Col xs={6}>
+          <Col className="company-card">
             <h5 className="text-center">Google</h5>
             <Form.Select
               aria-label="Default select example"
@@ -102,7 +102,7 @@ export default function Company() {
               <option value="3">Not Started</option>
             </Form.Select>
           </Col>
-          <Col>
+          <Col className="company-card">
             <h5 className="text-center">Amazon</h5>
             <Form.Select
               aria-label="Default select example"

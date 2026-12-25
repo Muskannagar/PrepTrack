@@ -1,9 +1,67 @@
-#comp{
-    color: rgb(100, 33, 194);
+
+#company {
+  background: #ffffff;
+  border: 1px solid #e4d7f2;
+  padding: 30px;
+  margin-block: 20px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(91, 28, 165, 0.07);
 }
-#company{
-    border: 2px solid rgb(186, 164, 208);
-    padding: 24px;
-    margin-block: 10px;
-    border-radius:16px;
+
+#comp {
+  color: #6421c2;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+#company .row {
+  gap: 18px;
+}
+
+#company .row > div {
+  flex: 1 1 200px;
+  min-width: 0;
+  background: #fcfaff;
+  border: 1px solid #e5d7f4;
+  border-radius: 18px;
+  padding: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#company .row > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(100, 33, 194, 0.12);
+  border-color: #b994e0;
+}
+
+#company h5 {
+  color: #4d2878;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+#company .form-select {
+  border: 1px solid #d7c3eb;
+  border-radius: 10px;
+  padding: 11px;
+  color: #51465e;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+#company .form-select:focus {
+  border-color: #8b4bd1;
+  box-shadow: 0 0 0 3px rgba(112, 36, 201, 0.12);
+}
+
+@media (max-width: 768px) {
+  #company {
+    padding: 18px;
+  }
+
+  #company .row > div {
+    flex-basis: 100%;
+  }
 }

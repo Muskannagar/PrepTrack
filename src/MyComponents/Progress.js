@@ -7,8 +7,9 @@ export default function Progress(props) {
       
       <div id="prog" className="container fluid text-center py-4">
         
-        <h3>Overall Progress </h3>
+        <h3 className="progress-title">Overall Progress </h3>
         <ProgressBar
+        className="overall-progress-bar"
           striped
           variant="success"
           now={props.p}
