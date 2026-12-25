@@ -1,7 +1,7 @@
 const express =require("express");
 const Problem=require("../models/Problem");
 const authMiddleware=require("../middleware/authMiddleware");
-const { Types } = require("mongoose");
+// const { Types } = require("mongoose");
 const routes=express.Router();
 routes.post("/",authMiddleware, async(req,res)=>{
     try {
@@ -16,7 +16,7 @@ routes.post("/",authMiddleware, async(req,res)=>{
         await newProblem.save();
         return res.status(201).json({
             message:"problem added successfully",
-            problem:newProblem
+            problems:newProblem
         })
     } catch (error) {
         return res.status(400).json({
@@ -29,7 +29,7 @@ routes.get("/",authMiddleware,async (req,res)=>{
         const existingProblem=await Problem.find({userId:req.userId})
         return res.status(200).json({
             message:"Problems fetched successfully",
-            problem:existingProblem
+            problems:existingProblem
         })
     } catch (error) {
         return res.status(400).json({
@@ -61,7 +61,7 @@ routes.put("/:id", authMiddleware, async(req,res)=>{
         }
         return res.status(200).json({
             message:"update succesfull",
-            problem:existingProblem
+            problems:existingProblem
 
         })
         
@@ -89,7 +89,7 @@ routes.delete("/:id", authMiddleware, async(req,res)=>{
         if(deleteProblem){
             return res.status(200).json({
                 message:"Problem deleted Successfully",
-                problem:deleteProblem
+                problems:deleteProblem
             })
         }
     } catch (error) {
