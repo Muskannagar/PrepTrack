@@ -1,13 +1,56 @@
-#placement{
-    color: rgb(100, 33, 194);
-}
-.belowplace{
-    color: black;
-}
-.muskan{
-    color: rgb(100, 33, 194);
-}
-#progress{
-    border: 2px solid rgb(186, 164, 208);
 
+.placement-navbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e5d7f4;
+  box-shadow: 0 3px 12px rgba(91, 28, 165, 0.06);
+  padding: 12px 0;
+}
+
+#placement {
+  color: #6421c2;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.belowplace {
+  color: #88749c;
+  font-size: 12px;
+  margin: 3px 0 0;
+}
+
+.placement-navbar .nav-link {
+  color: #51465e;
+  font-weight: 500;
+  margin: 0 5px;
+}
+
+.placement-navbar .nav-link:hover {
+  color: #7024c9;
+}
+
+.muskan {
+  color: #6b5680;
+  font-size: 14px;
+  margin-right: 12px;
+}
+
+.muskan strong {
+  color: #7024c9;
+}
+
+.logout-link {
+  color: #7024c9 !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+}
+
+.logout-link:hover {
+  color: #5b1ca5 !important;
+}
+
+@media (max-width: 991px) {
+  .muskan {
+    padding: 12px 0;
+  }
 }

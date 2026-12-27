@@ -15,7 +15,18 @@
   align-items: center;
   margin-bottom: 30px;
 }
+.back-dashboard-link {
+  display: inline-block;
+  color: #7024c9;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
 
+.back-dashboard-link:hover {
+  color: #5b1ca5;
+  text-decoration: underline;
+}
 .problem-tracker-header h2 {
   color: #7024c9;
   font-size: 30px;

@@ -7,22 +7,24 @@ import Company from "./MyComponents/Company";
 import Login from "./MyComponents/Login";
 import Signin from "./MyComponents/Signin";
 import ProblemTracker from "./MyComponents/ProblemTracker";
-import { useState , useEffect} from "react";
+import { useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import DashboardStats from "./MyComponents/DashboardStats ";
 function App() {
   const [overallProgress, setOverallProgress] = useState(0);
-  const [username, setUsername]=useState(localStorage.getItem("username") || "");
+  const [username, setUsername] = useState(
+    localStorage.getItem("username") || "",
+  );
   const updateOverallProgress = (value) => {
     setOverallProgress(value);
   };
-  useEffect(()=>{
+  useEffect(() => {
     fetch(`${process.env.REACT_APP_API_URL}/api/health`)
       .then((res) => res.json())
       .then((data) => console.log(data))
       .catch((error) => console.log(error));
-  }, []
-  );
-  
+  }, []);
+
   // useEffect(()=>{
   //   localStorage.setItem("overallProgress",JSON.stringify(updateOverallProgress))
   //   console.log(updateOverallProgress)
@@ -31,56 +33,68 @@ function App() {
     <>
       <Router>
         <Routes>
-          <Route path="/"
-           element={
+          <Route
+            path="/"
+            element={
               <>
-                <Signin/>
+                <Signin />
                 {/* <Login/> */}
                 <Footer />
               </>
-            } />
-          <Route path="/login"
-           element={
+            }
+          />
+          <Route
+            path="/login"
+            element={
               <>
                 {/* <Signin/> */}
-                <Login updateUsername={setUsername}/>
+                <Login updateUsername={setUsername} />
                 <Footer />
               </>
-            } />
-          <Route path="/problem"
-           element={
+            }
+          />
+          <Route
+            path="/problem"
+            element={
               <>
-                <Header username={username} /> 
-                <ProblemTracker/>
+                <Header username={username} updateUsername={setUsername} />
+                <ProblemTracker />
                 <Footer />
               </>
-            } />
-        <Route path="/loggedin"
-           element={
+            }
+          />
+          <Route
+            path="/loggedin"
+            element={
               <>
-                <Header username={username} /> 
+                <Header username={username} updateUsername={setUsername} />
+                <DashboardStats />
                 <Progress p={overallProgress} />
                 <Subject updateOverallProgress={updateOverallProgress} />
                 <Company />
                 <Footer />
               </>
-            } />
-            <Route path="/company"
-           element={
-             <>
-             <Header />
+            }
+          />
+          <Route
+            path="/company"
+            element={
+              <>
+                <Header username={username} updateUsername={setUsername} />
                 <Company />
               </>
-            } />
-            <Route path="/subject"
-           element={
-             <>
-             <Header />
-              <Subject updateOverallProgress={updateOverallProgress} />
-                
+            }
+          />
+          <Route
+            path="/subject"
+            element={
+              <>
+                <Header username={username} updateUsername={setUsername} />
+                <Subject updateOverallProgress={updateOverallProgress} />
               </>
-            } />
-            </Routes>
+            }
+          />
+        </Routes>
       </Router>
     </>
   );

@@ -3,6 +3,7 @@ import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import "./problem.css";
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 function ProblemTracker() {
   const [problems, setProblems] = useState([]);
@@ -127,9 +128,7 @@ function ProblemTracker() {
           method: "DELETE",
           headers: {
             Authorization: `Bearer ${token}`,
-            
-          }
-          
+          },
         },
       );
       const data = await response.json();
@@ -145,6 +144,9 @@ function ProblemTracker() {
   };
   return (
     <div className="problem-tracker-page">
+      <Link to="/loggedin" className="back-dashboard-link">
+        ← Back to Dashboard
+      </Link>
       <div className="problem-tracker-header">
         <div>
           <h2>Problem Tracker</h2>
