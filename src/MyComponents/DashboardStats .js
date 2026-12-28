@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import "./dashboardStats.css";
-export default function DashboardStats() {
+export default function DashboardStats({refresh}) {
   const [stats, setSats] = useState({
     topicsCompleted: 0,
     problemsSolved: 0,
@@ -46,7 +46,7 @@ export default function DashboardStats() {
       }
     };
     fetchStats();
-  }, []);
+  }, [refresh]);
   return (
     <>
       <div className="dashboard-stats container">

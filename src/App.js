@@ -24,7 +24,10 @@ function App() {
       .then((data) => console.log(data))
       .catch((error) => console.log(error));
   }, []);
-
+  const [statsRefresh, setStatsRefresh]=useState(0);
+  const refreshDashboardStats=()=>{
+    setStatsRefresh((prev)=>prev+1);
+  }
   // useEffect(()=>{
   //   localStorage.setItem("overallProgress",JSON.stringify(updateOverallProgress))
   //   console.log(updateOverallProgress)
@@ -68,10 +71,10 @@ function App() {
             element={
               <>
                 <Header username={username} updateUsername={setUsername} />
-                <DashboardStats />
+                <DashboardStats refresh={statsRefresh}/>
                 <Progress p={overallProgress} />
-                <Subject updateOverallProgress={updateOverallProgress} />
-                <Company />
+                <Subject updateOverallProgress={updateOverallProgress} refreshDashboardStats={refreshDashboardStats} />
+                <Company refreshDashboardStats={refreshDashboardStats}/>
                 <Footer />
               </>
             }

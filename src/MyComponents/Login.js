@@ -3,6 +3,7 @@ import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import './login.css';
 function Login({updateUsername}) {
   const navigate = useNavigate();
@@ -81,6 +82,9 @@ function Login({updateUsername}) {
           <Button variant="primary" type="submit">
             Login
           </Button>
+          <p>
+            Want to create new account? <Link to="/">SignUp</Link>
+          </p>
         </Form>
       </div>
     </div>

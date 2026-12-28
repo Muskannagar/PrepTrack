@@ -5,7 +5,7 @@ import Col from "react-bootstrap/Col";
 import ProgressBar from "react-bootstrap/ProgressBar";
 import Form from "react-bootstrap/Form";
 import "./subject.css";
-export default function Subject({ updateOverallProgress }) {
+export default function Subject({ updateOverallProgress , refreshDashboardStats}) {
   const [checked, setChecked] = useState({});
   useEffect(() => {
     const fetchProgress = async () => {
@@ -83,6 +83,7 @@ export default function Subject({ updateOverallProgress }) {
       if (!response.ok) {
         console.log("Progress not saved:", data.message);
       }
+      refreshDashboardStats();
     } catch (error) {
       console.log("SAVE ERROR:", error);
     }
