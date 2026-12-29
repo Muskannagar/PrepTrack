@@ -4,50 +4,57 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import './login.css';
-function Login({updateUsername}) {
+import "./login.css";
+function Login({ updateUsername }) {
   const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const handelLogin = async(e) => {
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const handelLogin = async (e) => {
     e.preventDefault();
-     if (!username.trim() || !password.trim()) {
-    alert("Enter Username and Password");
-    return;
-  }
-  const user = { username, password };
+    setError("");
+    if (!username.trim() || !password.trim()) {
+      setError("Enter Username and Password");
+      return;
+    }
+    const user = { username: username.trim(), password };
 
-  try {
-    const token=localStorage.getItem("token");
-    const response = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/login`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization":`Bearer ${token}`
-      },
-      body: JSON.stringify(user),
-    });
-    const data = await response.json();
-    console.log("Backend response:", data);
-    console.log(user);
-    if(response.ok){
+    try {
+      setLoading(true);
+      // const token=localStorage.getItem("token");
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL}/api/auth/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(user),
+        },
+      );
+      const data = await response.json();
+      console.log("Backend response:", data);
+      console.log(user);
+      if (!response.ok) {
+        throw new Error(data.message || "Login failed.");
+      }
+
+      if (!data.token) {
+        throw new Error("Authentication token was not received.");
+      }
+
       localStorage.setItem("token", data.token);
-  localStorage.setItem("username", username);
+      localStorage.setItem("username", username.trim());
 
-  alert(`Welcome ${username} to PrepTrack`);
-  updateUsername(username);
-  navigate("/loggedin");
+      updateUsername(username.trim());
+      navigate("/loggedin");
+    } catch (error) {
+      setError(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-    else{
-      alert(data.message);
-    }
-
-  } catch (error) {
-  console.log("Login error:", error);
-  alert("Login error: " + error.message);
-}
-  
-//   console.log(user)
+    //   console.log(user)
   };
   return (
     <div className="login-page">
@@ -64,6 +71,7 @@ function Login({updateUsername}) {
             <Form.Control
               type="text"
               placeholder="Enter username"
+              value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
           </Form.Group>
@@ -73,15 +81,19 @@ function Login({updateUsername}) {
             <Form.Control
               type="password"
               placeholder="Password"
+               value={password}
+              
               onChange={(e) => setPassword(e.target.value)}
             />
           </Form.Group>
-          <Form.Group className="mb-3" controlId="formBasicCheckbox">
-            <Form.Check type="checkbox" label="Check me out" />
-          </Form.Group>
-          <Button variant="primary" type="submit">
-            Login
-          </Button>
+          {error && (
+  <p className="login-error">
+    {error}
+  </p>
+)}
+          <Button variant="primary" type="submit" disabled={loading}>
+  {loading ? "Logging in..." : "Login"}
+</Button>
           <p>
             Want to create new account? <Link to="/">SignUp</Link>
           </p>

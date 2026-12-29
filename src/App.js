@@ -8,8 +8,9 @@ import Login from "./MyComponents/Login";
 import Signin from "./MyComponents/Signin";
 import ProblemTracker from "./MyComponents/ProblemTracker";
 import { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Navigate ,BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import DashboardStats from "./MyComponents/DashboardStats ";
+import ProtectedRoutes from "./MyComponents/ProtectedRoute";
 function App() {
   const [overallProgress, setOverallProgress] = useState(0);
   const [username, setUsername] = useState(
@@ -59,16 +60,19 @@ function App() {
           <Route
             path="/problem"
             element={
+              <ProtectedRoutes>
               <>
                 <Header username={username} updateUsername={setUsername} />
                 <ProblemTracker />
                 <Footer />
               </>
+              </ProtectedRoutes>
             }
           />
           <Route
             path="/loggedin"
             element={
+              <ProtectedRoutes>
               <>
                 <Header username={username} updateUsername={setUsername} />
                 <DashboardStats refresh={statsRefresh}/>
@@ -77,26 +81,32 @@ function App() {
                 <Company refreshDashboardStats={refreshDashboardStats}/>
                 <Footer />
               </>
+             </ProtectedRoutes>
             }
           />
           <Route
             path="/company"
             element={
+              <ProtectedRoutes>
               <>
                 <Header username={username} updateUsername={setUsername} />
                 <Company />
               </>
+              </ProtectedRoutes>
             }
           />
           <Route
             path="/subject"
             element={
+              <ProtectedRoutes>
               <>
                 <Header username={username} updateUsername={setUsername} />
                 <Subject updateOverallProgress={updateOverallProgress} />
               </>
+              </ProtectedRoutes>
             }
           />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Router>
     </>
