@@ -9,19 +9,24 @@ function Signin() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [confirmpassword, setConfirmPassword] = useState("");
+  const [loading, setLoading]=useState(false);
+  const [error,setError]=useState("");
   const handelSignin = async (e) => {
     e.preventDefault();
+    setError("");
     if (!username.trim() || !password.trim() || !confirmpassword.trim()) {
-      alert("Enter Username and Password");
+      setError("Please fill in all fields.");
       return;
     }
     if (password !== confirmpassword) {
-      alert("Password doesnt match");
+      setError("Passwords do not match.");
       return;
     }
-    const user = { username, password };
+    const user = { username:username.trim(), password };
 
     try {
+
+      setLoading(true);
       const response = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/signin`, {
         method: "POST",
         headers: {
@@ -30,17 +35,18 @@ function Signin() {
         body: JSON.stringify(user),
       });
       const data = await response.json();
-      console.log("Backend response:", data);
-      console.log(user);
-      if (response.ok) {
-        alert(`Welcome ${username} to PrepTrack`);
-        navigate("/login");
-      } else {
-        alert(data.message);
+      if(!response.ok){
+        throw new Error(data.message || "Unable to create account");
       }
+      
+        navigate("/login");
+      
     } catch (error) {
       console.log("Error:", error);
-      alert("Unable to connect to backend");
+      setError(error.message||"Unable to connect to backend");
+    }
+    finally{
+      setLoading(false);
     }
 
     //   console.log(user)
@@ -49,42 +55,62 @@ function Signin() {
     <div className="signin-page">
       <div className="signin-container">
         <h2 className="signin-title">Welcome to PrepTrack</h2>
+
         <p className="signin-subtitle">
           Your journey towards placement success starts here.
         </p>
 
         <Form onSubmit={handelSignin}>
-          <Form.Text className="text-muted">Signin into PrepTrack</Form.Text>
-          <Form.Group className="mb-3" controlId="formBasicEmail">
+          <Form.Text className="text-muted">
+            Sign up for PrepTrack
+          </Form.Text>
+
+          <Form.Group className="mb-3">
             <Form.Label>User Name</Form.Label>
             <Form.Control
               type="text"
               placeholder="Enter username"
+              value={username}
               onChange={(e) => setUsername(e.target.value)}
             />
           </Form.Group>
 
-          <Form.Group className="mb-3" controlId="formBasicPassword">
+          <Form.Group className="mb-3">
             <Form.Label>Password</Form.Label>
             <Form.Control
               type="password"
               placeholder="Password"
+              value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
-            <Form.Label>Re-enter Password</Form.Label>
+
+            <Form.Label className="mt-3">
+              Re-enter Password
+            </Form.Label>
+
             <Form.Control
               type="password"
               placeholder="Re-enter Password"
+              value={confirmpassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
             />
           </Form.Group>
-          <Form.Group className="mb-3" controlId="formBasicCheckbox">
-            <Form.Check type="checkbox" label="Check me out" />
-          </Form.Group>
-          <Button variant="primary" type="submit">
-            Create Account
+
+          {error && (
+            <p className="signin-error">
+              {error}
+            </p>
+          )}
+
+          <Button
+            variant="primary"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? "Creating Account..." : "Create Account"}
           </Button>
-          <p>
+
+          <p className="mt-3">
             Already have an account? <Link to="/login">Login</Link>
           </p>
         </Form>
