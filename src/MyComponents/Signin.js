@@ -24,6 +24,17 @@ function Signin() {
     }
     const user = { username:username.trim(), password };
 
+    const passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).+$/;
+
+if (password.length < 8) {
+setError("Password must contain at least 8 characters.");
+return;
+}
+
+if (!passwordPattern.test(password)) {
+setError("Password must contain an uppercase letter, a number, and a special character.");
+return;
+}
     try {
 
       setLoading(true);
