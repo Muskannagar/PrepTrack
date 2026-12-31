@@ -8,15 +8,15 @@ router.post("/login", async (req, res) => {
   try {
     const { username, password } = req.body;
     const cleanUsername = username?.trim();
-    
-    console.log("Database query result:", existingUser);
-    const existingUser = await User.findOne({ username: cleanUsername });
-
     if (!cleanUsername || !password) {
       return res.status(400).json({
         message: "Username and password are required",
       });
     }
+    
+    const existingUser = await User.findOne({ username: cleanUsername });
+    console.log("Database query result:", existingUser);
+
     if (!existingUser) {
       return res.status(404).json({
         message: "User not found",
